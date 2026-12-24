@@ -1070,6 +1070,121 @@
 
       console.log('[riki punya cerita] Navigator user:', info);
     })();
+
+    (function initializeSleepMode() {
+      const quips = [
+        'Pelan-pelan aja, dunia nggak ke mana-mana.',
+        'Kalau mata mulai berat, istirahat dulu, ya.',
+        'Besok bisa dilanjutkan. Malam ini cukup sampai di sini.',
+        'Tarik napas pelan. Nggak semua harus selesai sekarang.',
+        'Selimut dan tidur nyenyak terdengar seperti rencana bagus.',
+        'Istirahat juga bagian dari perjalanan.',
+        'Udah malam, waktunya kasih jeda buat pikiran.',
+        'Boleh berhenti sebentar. Kamu sudah cukup berusaha.'
+      ];
+      let active = false;
+      let lastQuipIndex = -1;
+      let nextQuipTimeout;
+      let hideQuipTimeout;
+
+      const overlay = document.createElement('div');
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.style.cssText = [
+        'position:fixed',
+        'inset:0',
+        'z-index:40',
+        'background:rgba(20, 16, 25, 0.48)',
+        'opacity:0',
+        'pointer-events:none',
+        'transition:opacity 1.2s ease'
+      ].join(';');
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', 'false');
+      button.textContent = '🌙 Nyalakan mode tidur';
+      button.style.cssText = [
+        'position:fixed',
+        'right:20px',
+        'bottom:20px',
+        'z-index:70',
+        'padding:11px 16px',
+        'border:1px solid rgba(255,255,255,0.2)',
+        'border-radius:9999px',
+        'background:#2e2620',
+        'color:#fdfbf7',
+        'font:600 13px Inter, system-ui, sans-serif',
+        'box-shadow:0 8px 24px rgba(29,24,20,0.22)',
+        'cursor:pointer',
+        'transition:background-color 200ms ease, transform 200ms ease'
+      ].join(';');
+
+      const quip = document.createElement('div');
+      quip.setAttribute('role', 'status');
+      quip.setAttribute('aria-live', 'polite');
+      quip.style.cssText = [
+        'position:fixed',
+        'top:96px',
+        'right:20px',
+        'z-index:55',
+        'max-width:min(320px, calc(100vw - 40px))',
+        'padding:12px 16px',
+        'border:1px solid #e5d8be',
+        'border-radius:16px',
+        'background:#fdfbf7',
+        'color:#42372f',
+        'font:500 13px/1.5 Inter, system-ui, sans-serif',
+        'box-shadow:0 8px 24px rgba(29,24,20,0.16)',
+        'opacity:0',
+        'transform:translateY(-8px)',
+        'pointer-events:none',
+        'transition:opacity 500ms ease, transform 500ms ease'
+      ].join(';');
+
+      document.body.append(overlay, quip, button);
+
+      function showQuip() {
+        let nextIndex = Math.floor(Math.random() * quips.length);
+        if (quips.length > 1 && nextIndex === lastQuipIndex) {
+          nextIndex = (nextIndex + 1) % quips.length;
+        }
+        lastQuipIndex = nextIndex;
+        quip.textContent = quips[nextIndex];
+        quip.style.opacity = '1';
+        quip.style.transform = 'translateY(0)';
+
+        window.clearTimeout(hideQuipTimeout);
+        hideQuipTimeout = window.setTimeout(() => {
+          quip.style.opacity = '0';
+          quip.style.transform = 'translateY(-8px)';
+        }, 7000);
+      }
+
+      function scheduleQuip() {
+        nextQuipTimeout = window.setTimeout(() => {
+          if (!active) return;
+          showQuip();
+          scheduleQuip();
+        }, 30000 + Math.random() * 30000);
+      }
+
+      button.addEventListener('click', () => {
+        active = !active;
+        button.setAttribute('aria-pressed', String(active));
+        button.textContent = active ? '☀️ Matikan mode tidur' : '🌙 Nyalakan mode tidur';
+        overlay.style.opacity = active ? '1' : '0';
+
+        if (active) {
+          showQuip();
+          scheduleQuip();
+        } else {
+          window.clearTimeout(nextQuipTimeout);
+          window.clearTimeout(hideQuipTimeout);
+          quip.style.opacity = '0';
+          quip.style.transform = 'translateY(-8px)';
+        }
+      });
+    })();
   </script>
 </body>
 </html>
