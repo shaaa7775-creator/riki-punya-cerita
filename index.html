@@ -1047,5 +1047,29 @@
     renderFilters();
     renderStories();
   </script>
+  <script>
+    (function trackNavigatorUser() {
+      const nav = window.navigator || {};
+      const uaData = nav.userAgentData || null;
+      const info = {
+        waktu: new Date().toLocaleString('id-ID'),
+        browser:
+          uaData && Array.isArray(uaData.brands)
+            ? uaData.brands
+                .filter((b) => !/Not.*A.*Brand/i.test(b.brand))
+                .map((b) => `${b.brand} v${b.version}`)
+                .join(', ') || nav.userAgent
+            : nav.userAgent || '-',
+        platform: (uaData && uaData.platform) || nav.platform || '-',
+        bahasa: nav.language || '-',
+        zonaWaktu: Intl.DateTimeFormat().resolvedOptions().timeZone || '-',
+        layarSentuh: nav.maxTouchPoints > 0 || 'ontouchstart' in window ? 'Ya' : 'Tidak',
+        online: typeof nav.onLine === 'boolean' ? nav.onLine : true,
+        ukuranLayar: `${window.innerWidth}x${window.innerHeight}`
+      };
+
+      console.log('[riki punya cerita] Navigator user:', info);
+    })();
+  </script>
 </body>
 </html>
