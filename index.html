@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>riki punya cerita — Jurnal &amp; Cerita Keseharian</title>
+  <title>riki punya cerita — Catatan Sehari-hari Riki</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Lora (Editorial Warmth) -->
@@ -64,7 +64,7 @@
         </div>
         <div class="leading-tight">
           <span class="font-serif font-bold text-lg sm:text-xl tracking-tight text-espresso-900">riki punya cerita</span>
-          <span class="hidden sm:block text-[11px] text-espresso-500 font-medium">Jurnal &amp; Keseharian</span>
+          <span class="hidden sm:block text-[11px] text-espresso-500 font-medium">Catatan sehari-hari</span>
         </div>
       </a>
 
@@ -82,7 +82,7 @@
         type="button"
         class="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer"
       >
-        <span>+ Tulis Cerita</span>
+        <span>+ Tulis cerita</span>
       </button>
     </div>
 
@@ -99,14 +99,14 @@
     <section id="beranda" class="max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-10 sm:pt-20 sm:pb-14 text-center">
       <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-terracotta-50 border border-terracotta-100 text-terracotta-600 text-xs font-semibold tracking-wide mb-5">
         <span class="w-1.5 h-1.5 rounded-full bg-terracotta-500"></span>
-        Catatan Pribadi
+        Catatan pribadi
       </span>
       <h1 class="font-serif text-3xl sm:text-5xl font-bold text-espresso-900 leading-tight sm:leading-[1.18] tracking-tight mb-5">
-        Ruang kecil untuk menyimpan<br class="hidden sm:block" />
-        <span class="italic text-terracotta-600">cerita sehari-hari</span> yang hangat.
+        Tempat nyimpen<br class="hidden sm:block" />
+        <span class="italic text-terracotta-600">cerita sehari-hari.</span>
       </h1>
       <p class="max-w-xl mx-auto text-sm sm:text-base text-espresso-600 leading-relaxed mb-8">
-        Dari secangkir kopi pagi, perjalanan singkat, hingga pikiran random di malam hari. Semua tertulis sederhana di sini agar kelak bisa dibaca ulang.
+        Kadang soal kopi yang keburu dingin, jalan pulang yang muter, atau pikiran yang muncul sebelum tidur. Kutulis di sini biar nggak keburu lupa. Nggak harus selalu penting, kok.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3">
         <button
@@ -118,13 +118,13 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
           </svg>
-          <span>Mulai Menulis</span>
+          <span>Mulai nulis</span>
         </button>
         <a
           href="#cerita"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cream-100 hover:bg-cream-200 border border-cream-300 text-espresso-700 text-sm font-semibold transition-all"
         >
-          <span>Lihat Arsip</span>
+          <span>Baca cerita</span>
         </a>
       </div>
     </section>
@@ -133,8 +133,8 @@
     <section id="cerita" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-cream-200">
         <div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">Arsip Cerita</h2>
-          <p class="text-sm text-espresso-500 mt-1">Kumpulan tulisan dan potret momen yang pernah terjadi.</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">Cerita yang pernah mampir</h2>
+          <p class="text-sm text-espresso-500 mt-1">Yang pernah kejadian, kepikiran, atau sayang kalau cuma lewat begitu saja.</p>
         </div>
         <!-- Filter Kategori -->
         <div id="filterBar" class="flex flex-wrap items-center gap-2"></div>
@@ -152,10 +152,10 @@
           </svg>
         </div>
         <h3 id="emptyStateTitle" class="font-serif text-xl sm:text-2xl font-bold text-espresso-900 mb-2">
-          Belum ada cerita di sini
+          Belum ada cerita dulu, nih
         </h3>
         <p id="emptyStateDesc" class="text-sm text-espresso-600 max-w-md mx-auto leading-relaxed mb-6">
-          Halaman ini masih kosong dan menunggu tulisan pertamamu. Ceritakan apa saja yang terasa berkesan hari ini—singkat maupun panjang.
+          Belum ada yang disimpan di sini. Kalau nanti ada cerita yang pengin diingat, mampir lagi aja. Yang kecil-kecil juga boleh.
         </p>
         <button
           id="emptyWriteBtn"
@@ -163,7 +163,7 @@
           type="button"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
         >
-          <span>+ Tulis Cerita Pertama</span>
+          <span>+ Tulis cerita</span>
         </button>
       </div>
     </section>
@@ -198,13 +198,13 @@
 
         <!-- Bio Singkat -->
         <div class="text-center md:text-left">
-          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta-600">Tentang Penulis</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900 mt-1 mb-3">Hai, saya Riki.</h2>
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta-600">Sedikit tentang aku</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900 mt-1 mb-3">Hai, aku Riki.</h2>
           <p class="text-sm sm:text-base text-espresso-600 leading-relaxed mb-4">
-            Saya suka memperhatikan hal-hal kecil yang sering terlewat: obrolan singkat di pinggir jalan, langit sore yang hangat, atau pelajaran sederhana dari hari yang melelahkan. Website ini saya buat sebagai buku harian digital untuk menyimpan semuanya.
+            Aku suka memperhatikan hal-hal kecil yang sering kelewat: obrolan sebentar di pinggir jalan, langit sore, atau kejadian receh yang entah kenapa kepikiran terus. Tempat ini kubikin buat nyatetnya, biar nanti bisa kubaca lagi.
           </p>
           <p class="text-xs text-espresso-500">
-            *Foto profil dan seluruh cerita yang kamu tulis tersimpan aman di browser ini (<code class="bg-cream-100 px-1.5 py-0.5 rounded text-espresso-700">localStorage</code>).
+            *Catatan dan foto profil tersimpan di browser yang kamu pakai. Kalau pindah perangkat, datanya nggak ikut pindah.
           </p>
         </div>
       </div>
@@ -216,16 +216,16 @@
     <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16 text-center">
       <!-- Kutipan Utama -->
       <blockquote class="font-serif italic text-xl sm:text-2xl text-espresso-800 leading-relaxed mb-8">
-        “Setiap hari selalu punya satu cerita kecil yang layak diingat.”
+        “Nggak semua hari istimewa. Tapi kadang ada saja yang pengin diingat.”
       </blockquote>
 
       <!-- Formulir Kirim Pesan untuk Riki -->
       <div class="rounded-3xl bg-white border border-cream-200 shadow-sm p-6 sm:p-8 text-left max-w-xl mx-auto mb-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
-            <h3 class="font-serif text-lg sm:text-xl font-bold text-espresso-900">Kirim Pesan untuk Riki</h3>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-espresso-900">Mau ngobrol? Sapa aja.</h3>
             <p class="text-xs text-espresso-500 mt-0.5">
-              Pesan akan diteruskan ke <span class="font-medium text-espresso-700">shaaa7775@gmail.co</span>
+              Emailnya langsung ke <span class="font-medium text-espresso-700">shaaa7775@gmail.co</span>
             </p>
           </div>
           <button
@@ -236,14 +236,14 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
             </svg>
-            <span>Salin Email</span>
+            <span>Salin alamat email</span>
           </button>
         </div>
 
         <form id="contactForm" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="senderName" class="block text-xs font-semibold text-espresso-700 mb-1.5">Nama Kamu *</label>
+              <label for="senderName" class="block text-xs font-semibold text-espresso-700 mb-1.5">Namamu *</label>
               <input
                 id="senderName"
                 type="text"
@@ -253,22 +253,22 @@
               />
             </div>
             <div>
-              <label for="senderSubject" class="block text-xs font-semibold text-espresso-700 mb-1.5">Subjek (Opsional)</label>
+              <label for="senderSubject" class="block text-xs font-semibold text-espresso-700 mb-1.5">Topik (boleh dikosongkan)</label>
               <input
                 id="senderSubject"
                 type="text"
-                placeholder="Misal: Salam kenal"
+                placeholder="Misal: Mau tanya soal..."
                 class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-terracotta-400 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm text-espresso-900 placeholder:text-espresso-500/60 transition-all"
               />
             </div>
           </div>
           <div>
-            <label for="senderMessage" class="block text-xs font-semibold text-espresso-700 mb-1.5">Pesan *</label>
+            <label for="senderMessage" class="block text-xs font-semibold text-espresso-700 mb-1.5">Pesan buat Riki *</label>
             <textarea
               id="senderMessage"
               rows="3"
               required
-              placeholder="Tulis sapaan, komentar, atau ceritamu untuk Riki..."
+              placeholder="Mau cerita atau sekadar bilang hai? Tulis aja di sini."
               class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-terracotta-400 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm text-espresso-900 placeholder:text-espresso-500/60 transition-all resize-none"
             ></textarea>
           </div>
@@ -279,7 +279,7 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
             </svg>
-            <span>Kirim lewat Email</span>
+            <span>Kirim email</span>
           </button>
         </form>
       </div>
@@ -300,8 +300,8 @@
     <div class="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-cream-50 border border-cream-200 shadow-2xl p-6 sm:p-8">
       <div class="flex items-center justify-between gap-4 pb-4 border-b border-cream-200">
         <div>
-          <h3 id="writeModalTitle" class="font-serif text-xl sm:text-2xl font-bold text-espresso-900">Tulis Cerita Baru</h3>
-          <p class="text-xs text-espresso-500 mt-0.5">Abadikan momen hari ini dalam kata dan foto.</p>
+          <h3 id="writeModalTitle" class="font-serif text-xl sm:text-2xl font-bold text-espresso-900">Tulis cerita</h3>
+          <p class="text-xs text-espresso-500 mt-0.5">Nggak perlu panjang atau rapi. Tulis aja dulu.</p>
         </div>
         <button
           id="closeWriteModalBtn"
@@ -317,18 +317,18 @@
 
       <form id="storyForm" class="mt-5 space-y-4">
         <div>
-          <label for="storyTitleInput" class="block text-xs font-semibold text-espresso-700 mb-1.5">Judul Cerita *</label>
+          <label for="storyTitleInput" class="block text-xs font-semibold text-espresso-700 mb-1.5">Judul cerita *</label>
           <input
             id="storyTitleInput"
             type="text"
             required
-            placeholder="Misal: Hujan Sore dan Teh Hangat"
+            placeholder="Misal: Hujan sore, teh yang keburu dingin"
             class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 focus:border-terracotta-400 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm text-espresso-900 placeholder:text-espresso-500/60 transition-all"
           />
         </div>
 
         <div>
-          <label for="storyCategoryInput" class="block text-xs font-semibold text-espresso-700 mb-1.5">Kategori</label>
+          <label for="storyCategoryInput" class="block text-xs font-semibold text-espresso-700 mb-1.5">Cocoknya masuk yang mana?</label>
           <select
             id="storyCategoryInput"
             class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 focus:border-terracotta-400 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm text-espresso-900 transition-all"
@@ -342,7 +342,7 @@
 
         <!-- Upload Foto Cerita -->
         <div>
-          <label class="block text-xs font-semibold text-espresso-700 mb-1.5">Foto Cerita (Opsional, maks 2 MB)</label>
+          <label class="block text-xs font-semibold text-espresso-700 mb-1.5">Mau tambah foto? (opsional, maks. 2 MB)</label>
           <div id="photoUploadArea" class="relative">
             <label
               for="storyPhotoInput"
@@ -351,8 +351,8 @@
               <svg class="w-6 h-6 text-terracotta-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
               </svg>
-              <span class="text-xs font-medium text-espresso-700">Klik untuk memilih foto dari perangkat</span>
-              <span class="text-[11px] text-espresso-500">JPG, PNG, atau WEBP (maksimal 2 MB)</span>
+              <span class="text-xs font-medium text-espresso-700">Pilih foto dari perangkatmu</span>
+              <span class="text-[11px] text-espresso-500">JPG, PNG, atau WEBP. Maks. 2 MB.</span>
             </label>
             <input id="storyPhotoInput" type="file" accept="image/*" class="hidden" />
           </div>
@@ -374,12 +374,12 @@
         </div>
 
         <div>
-          <label for="storyContentInput" class="block text-xs font-semibold text-espresso-700 mb-1.5">Isi Cerita *</label>
+          <label for="storyContentInput" class="block text-xs font-semibold text-espresso-700 mb-1.5">Ceritanya *</label>
           <textarea
             id="storyContentInput"
             rows="6"
             required
-            placeholder="Mulai bercerita di sini..."
+            placeholder="Tulis aja dulu. Nggak harus langsung bagus."
             class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 focus:border-terracotta-400 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm text-espresso-900 placeholder:text-espresso-500/60 leading-relaxed transition-all resize-y"
           ></textarea>
         </div>
@@ -396,7 +396,7 @@
             type="submit"
             class="px-6 py-2.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
           >
-            Simpan Cerita
+            Simpan dulu
           </button>
         </div>
       </form>
@@ -482,7 +482,7 @@
   >
     <div class="px-5 py-2.5 rounded-full bg-espresso-900 text-cream-50 text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2 whitespace-nowrap">
       <span class="w-2 h-2 rounded-full bg-terracotta-400"></span>
-      <span id="toastMessage">Pesan notifikasi</span>
+      <span id="toastMessage">Sebentar, ya...</span>
     </div>
   </div>
 
@@ -628,7 +628,7 @@
         localStorage.setItem(STORAGE_KEY_STORIES, JSON.stringify(stories));
         return true;
       } catch (err) {
-        showToast('Gagal menyimpan cerita (kuota penyimpanan penuh).');
+        showToast('Cerita belum kesimpan. Penyimpanan browser mungkin penuh.');
         return false;
       }
     }
@@ -674,13 +674,13 @@
         storyGrid.classList.add('hidden');
         emptyState.classList.remove('hidden');
         if (stories.length === 0) {
-          emptyStateTitle.textContent = 'Belum ada cerita di sini';
+          emptyStateTitle.textContent = 'Belum ada cerita dulu, nih';
           emptyStateDesc.textContent =
-            'Halaman ini masih kosong dan menunggu tulisan pertamamu. Ceritakan apa saja yang terasa berkesan hari ini—singkat maupun panjang.';
+            'Belum ada yang disimpan di sini. Kalau nanti ada cerita yang pengin diingat, mampir lagi aja. Yang kecil-kecil juga boleh.';
         } else {
-          emptyStateTitle.textContent = `Belum ada cerita di kategori "${activeCategory}"`;
+          emptyStateTitle.textContent = `Belum ada cerita di "${activeCategory}", nih`;
           emptyStateDesc.textContent =
-            'Coba pilih kategori lain atau mulai tulis cerita baru untuk kategori ini.';
+            'Belum nemu cerita di sini. Coba pilih kategori lain, ya.';
         }
         return;
       }
@@ -770,13 +770,13 @@
       if (!file) return;
 
       if (!file.type.startsWith('image/')) {
-        showToast('File harus berupa gambar (JPG, PNG, atau WEBP).');
+        showToast('Pilih file gambar, ya.');
         storyPhotoInput.value = '';
         return;
       }
 
       if (file.size > MAX_IMAGE_BYTES) {
-        showToast('Ukuran foto terlalu besar (maksimal 2 MB).');
+        showToast('Fotonya lebih dari 2 MB. Coba pilih yang lebih kecil, ya.');
         storyPhotoInput.value = '';
         return;
       }
@@ -789,7 +789,7 @@
         storyPhotoInput.value = '';
       };
       reader.onerror = () => {
-        showToast('Gagal membaca file gambar. Silakan coba lagi.');
+        showToast('Fotonya nggak kebaca. Coba pilih lagi, ya.');
         storyPhotoInput.value = '';
       };
       reader.readAsDataURL(file);
@@ -797,7 +797,7 @@
 
     removePhotoBtn.addEventListener('click', () => {
       clearPendingPhoto();
-      showToast('Foto pratinjau dihapus.');
+      showToast('Foto di pratinjau sudah dihapus.');
     });
 
     storyForm.addEventListener('submit', (e) => {
@@ -807,7 +807,7 @@
       const content = storyContentInput.value.trim();
 
       if (!title || !content) {
-        showToast('Judul dan isi cerita tidak boleh kosong.');
+        showToast('Judul dan ceritanya belum boleh kosong, ya.');
         return;
       }
 
@@ -834,14 +834,14 @@
       activeCategory = 'Semua';
       renderFilters();
       renderStories();
-      showToast('Cerita baru berhasil disimpan!');
+      showToast('Cerita tersimpan. Nanti bisa dibaca lagi di sini.');
     });
 
     // Modal Mode Baca Lengkap
     function resetDeleteConfirm() {
       isDeleteConfirming = false;
       clearTimeout(deleteConfirmTimer);
-      readerDeleteText.textContent = 'Hapus Cerita';
+      readerDeleteText.textContent = 'Hapus cerita';
       readerDeleteBtn.className =
         'inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs sm:text-sm font-medium transition-all cursor-pointer';
     }
@@ -907,7 +907,7 @@
       } else {
         likedIds.add(story.id);
         story.likes = (story.likes || 0) + 1;
-        showToast('Terima kasih sudah menyukai cerita ini!');
+        showToast('Makasih sudah suka cerita ini!');
       }
 
       saveLikes();
@@ -922,7 +922,7 @@
 
       if (!isDeleteConfirming) {
         isDeleteConfirming = true;
-        readerDeleteText.textContent = 'Yakin? Klik lagi untuk hapus';
+        readerDeleteText.textContent = 'Hapus cerita ini? Klik sekali lagi';
         readerDeleteBtn.className =
           'inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 border border-red-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer';
         deleteConfirmTimer = setTimeout(resetDeleteConfirm, 4000);
@@ -935,7 +935,7 @@
       saveLikes();
       closeReaderModal();
       renderStories();
-      showToast('Cerita berhasil dihapus.');
+      showToast('Cerita sudah dihapus.');
     });
 
     // Tutup modal dengan tombol Escape
@@ -975,13 +975,13 @@
         if (!file) return;
 
         if (!file.type.startsWith('image/')) {
-          showToast('File harus berupa gambar (JPG, PNG, WEBP, dll).');
+          showToast('Pilih file gambar, ya.');
           profileAvatarInput.value = '';
           return;
         }
 
         if (file.size > MAX_IMAGE_BYTES) {
-          showToast('Ukuran foto profil terlalu besar (maksimal 2 MB).');
+          showToast('Fotonya lebih dari 2 MB. Coba pilih yang lebih kecil, ya.');
           profileAvatarInput.value = '';
           return;
         }
@@ -993,14 +993,14 @@
           profileAvatarImg.src = dataUrl;
           try {
             localStorage.setItem(STORAGE_KEY_AVATAR, dataUrl);
-            showToast('Foto profil berhasil diperbarui!');
+            showToast('Foto profilnya sudah diganti.');
           } catch (err) {
-            showToast('Foto tampil, namun gagal disimpan (kuota penyimpanan penuh).');
+            showToast('Fotonya tampil, tapi belum kesimpan. Penyimpanan browser mungkin penuh.');
           }
           profileAvatarInput.value = '';
         };
         reader.onerror = () => {
-          showToast('Gagal membaca file gambar. Silakan coba lagi.');
+          showToast('Fotonya nggak kebaca. Coba pilih lagi, ya.');
           profileAvatarInput.value = '';
         };
         reader.readAsDataURL(file);
@@ -1015,9 +1015,9 @@
       tempInput.select();
       try {
         document.execCommand('copy');
-        showToast(`Email ${OWNER_EMAIL} berhasil disalin!`);
+        showToast('Alamat emailnya sudah disalin.');
       } catch {
-        showToast(`Salin manual: ${OWNER_EMAIL}`);
+        showToast(`Belum bisa disalin otomatis. Ini alamatnya: ${OWNER_EMAIL}`);
       }
       document.body.removeChild(tempInput);
     });
@@ -1030,15 +1030,15 @@
       const message = document.getElementById('senderMessage').value.trim();
 
       if (!name || !message) {
-        showToast('Nama dan pesan wajib diisi.');
+        showToast('Nama dan pesannya diisi dulu, ya.');
         return;
       }
 
-      const subject = subjectInput || `Pesan dari ${name} (riki punya cerita)`;
+      const subject = subjectInput || `Pesan dari ${name} buat Riki`;
       const body = `Halo Riki,\n\n${message}\n\nSalam,\n${name}`;
       const mailtoUrl = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-      showToast('Membuka aplikasi email...');
+      showToast('Lagi buka aplikasi email...');
       window.location.href = mailtoUrl;
     });
 
