@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>riki punya cerita — Jurnal &amp; Cerita Keseharian</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Lora (Editorial Warmth) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F9F5EC',
+              200: '#F1E9D9',
+              300: '#E5D8BE',
+            },
+            terracotta: {
+              50: '#FAF1EC',
+              100: '#F3DFD3',
+              200: '#E5BFA8',
+              400: '#CE7E56',
+              500: '#B8623D',
+              600: '#9A4D2E',
+              700: '#7C3C23',
+            },
+            espresso: {
+              500: '#78685B',
+              600: '#5C4E43',
+              700: '#42372F',
+              800: '#2E2620',
+              900: '#1D1814',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-cream-50 text-espresso-800 font-sans antialiased selection:bg-terracotta-100 selection:text-terracotta-700 min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER & NAVIGASI ==================== -->
+  <header class="sticky top-0 z-30 bg-cream-50/90 backdrop-blur-md border-b border-cream-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo / Brand -->
+      <a href="#beranda" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-terracotta-500 text-cream-50 flex items-center justify-center shadow-sm group-hover:bg-terracotta-600 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif font-bold text-lg sm:text-xl tracking-tight text-espresso-900">riki punya cerita</span>
+          <span class="hidden sm:block text-[11px] text-espresso-500 font-medium">Jurnal &amp; Keseharian</span>
+        </div>
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-espresso-600">
+        <a href="#cerita" class="hover:text-terracotta-600 transition-colors">Cerita</a>
+        <a href="#tentang" class="hover:text-terracotta-600 transition-colors">Tentang</a>
+        <a href="#kontak" class="hover:text-terracotta-600 transition-colors">Kontak</a>
+      </nav>
+
+      <!-- Tombol Tulis Cerita -->
+      <button
+        id="openWriteModalBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer"
+      >
+        <span>+ Tulis Cerita</span>
+      </button>
+    </div>
+
+    <!-- Menu Navigasi Mobile -->
+    <div class="md:hidden border-t border-cream-200/70 bg-cream-50/95 px-4 py-2 flex items-center justify-center gap-6 text-xs font-medium text-espresso-600">
+      <a href="#cerita" class="hover:text-terracotta-600 py-1 transition-colors">Cerita</a>
+      <a href="#tentang" class="hover:text-terracotta-600 py-1 transition-colors">Tentang</a>
+      <a href="#kontak" class="hover:text-terracotta-600 py-1 transition-colors">Kontak</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- ==================== BAGIAN HERO ==================== -->
+    <section id="beranda" class="max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-10 sm:pt-20 sm:pb-14 text-center">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-terracotta-50 border border-terracotta-100 text-terracotta-600 text-xs font-semibold tracking-wide mb-5">
+        <span class="w-1.5 h-1.5 rounded-full bg-terracotta-500"></span>
+        Catatan Pribadi
+      </span>
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-espresso-900 leading-tight sm:leading-[1.18] tracking-tight mb-5">
+        Ruang kecil untuk menyimpan<br class="hidden sm:block" />
+        <span class="italic text-terracotta-600">cerita sehari-hari</span> yang hangat.
+      </h1>
+      <p class="max-w-xl mx-auto text-sm sm:text-base text-espresso-600 leading-relaxed mb-8">
+        Dari secangkir kopi pagi, perjalanan singkat, hingga pikiran random di malam hari. Semua tertulis sederhana di sini agar kelak bisa dibaca ulang.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="heroWriteBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-espresso-900 hover:bg-espresso-800 text-cream-50 text-sm font-semibold shadow-sm transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+          </svg>
+          <span>Mulai Menulis</span>
+        </button>
+        <a
+          href="#cerita"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cream-100 hover:bg-cream-200 border border-cream-300 text-espresso-700 text-sm font-semibold transition-all"
+        >
+          <span>Lihat Arsip</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== ARSIP CERITA & FILTER ==================== -->
+    <section id="cerita" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-cream-200">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">Arsip Cerita</h2>
+          <p class="text-sm text-espresso-500 mt-1">Kumpulan tulisan dan potret momen yang pernah terjadi.</p>
+        </div>
+        <!-- Filter Kategori -->
+        <div id="filterBar" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <!-- Grid Kartu Cerita -->
+      <div id="storyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden mt-8 rounded-3xl bg-cream-100/70 border border-dashed border-cream-300 px-6 py-14 sm:py-16 text-center">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-white border border-cream-200 shadow-sm flex items-center justify-center text-terracotta-500">
+          <!-- Ikon Buku & Pena -->
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <h3 id="emptyStateTitle" class="font-serif text-xl sm:text-2xl font-bold text-espresso-900 mb-2">
+          Belum ada cerita di sini
+        </h3>
+        <p id="emptyStateDesc" class="text-sm text-espresso-600 max-w-md mx-auto leading-relaxed mb-6">
+          Halaman ini masih kosong dan menunggu tulisan pertamamu. Ceritakan apa saja yang terasa berkesan hari ini—singkat maupun panjang.
+        </p>
+        <button
+          id="emptyWriteBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+        >
+          <span>+ Tulis Cerita Pertama</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TENTANG RIKI ==================== -->
+    <section id="tentang" class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="rounded-3xl bg-white border border-cream-200 shadow-sm p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8">
+        <!-- Avatar Foto Profil Riki -->
+        <div class="shrink-0 flex flex-col items-center gap-3 w-full md:w-auto">
+          <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-gradient-to-br from-terracotta-100 to-cream-200 border-4 border-cream-50 shadow-md overflow-hidden flex items-center justify-center relative">
+            <img
+              id="profileAvatarImg"
+              src="d2abc0cadd90a65b13cfc5a66a3415c0.webp"
+              alt="Foto profil Riki"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <!-- Tombol Ganti Foto Profil -->
+          <label
+            for="profileAvatarInput"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream-100 hover:bg-terracotta-50 border border-cream-300 hover:border-terracotta-200 text-xs font-medium text-espresso-700 hover:text-terracotta-600 transition-colors cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+            </svg>
+            <span>Ganti Foto</span>
+          </label>
+          <input id="profileAvatarInput" type="file" accept="image/*" class="hidden" />
+        </div>
+
+        <!-- Bio Singkat -->
+        <div class="text-center md:text-left">
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta-600">Tentang Penulis</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900 mt-1 mb-3">Hai, saya Riki.</h2>
+          <p class="text-sm sm:text-base text-espresso-600 leading-relaxed mb-4">
+            Saya suka memperhatikan hal-hal kecil yang sering terlewat: obrolan singkat di pinggir jalan, langit sore yang hangat, atau pelajaran sederhana dari hari yang melelahkan. Website ini saya buat sebagai buku harian digital untuk menyimpan semuanya.
+          </p>
+          <p class="text-xs text-espresso-500">
+            *Foto profil dan seluruh cerita yang kamu tulis tersimpan aman di browser ini (<code class="bg-cream-100 px-1.5 py-0.5 rounded text-espresso-700">localStorage</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER & KONTAK ==================== -->
+  <footer id="kontak" class="bg-cream-100 border-t border-cream-200 mt-8">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16 text-center">
+      <!-- Kutipan Utama -->
+      <blockquote class="font-serif italic text-xl sm:text-2xl text-espresso-800 leading-relaxed mb-8">
+        “Setiap hari selalu punya satu cerita kecil yang layak diingat.”
+      </blockquote>
+
+      <!-- Formulir Kirim Pesan untuk Riki -->
+      <div class="rounded-3xl bg-white border border-cream-200 shadow-sm p-6 sm:p-8 text-left max-w-xl mx-auto mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-espresso-900">Kirim Pesan untuk Riki</h3>
+            <p class="text-xs text-espresso-500 mt-0.5">
+              Pesan akan diteruskan ke <span class="font-medium text-espresso-700">shaaa7775@gmail.co</span>
+            </p>
+          </div>
+          <button
+            id="copyEmailBtn"
+            type="button"
+            class="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-100 hover:bg-terracotta-50 border border-cream-300 hover:border-terracotta-200 text-xs font-medium text-espresso-700 hover:text-terracotta-600 transition-colors cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+            </svg>
+            <span>Salin Email</span>
+          </button>
+        </div>
+
+        <form id="contactForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="senderName" class="block text-xs font-semibold text-espresso-700 mb-1.5">Nama Kamu *</label>
+              <input
+                id="senderName"
+                type="text"
+                required
+                placeholder="Misal: Budi"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-terracotta-400 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm text-espresso-900 placeholder:text-espresso-500/60 transition-all"
+              />
+            </div>
+            <div>
+              <label for="senderSubject" class="block text-xs font-semibold text-espresso-700 mb-1.5">Subjek (Opsional)</label>
+              <input
+                id="senderSubject"
+                type="text"
+                placeholder="Misal: Salam kenal"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-terracotta-400 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm text-espresso-900 placeholder:text-espresso-500/60 transition-all"
+              />
+            </div>
+          </div>
+          <div>
+            <label for="senderMessage" class="block text-xs font-semibold text-espresso-700 mb-1.5">Pesan *</label>
+            <textarea
+              id="senderMessage"
+              rows="3"
+              required
+              placeholder="Tulis sapaan, komentar, atau ceritamu untuk Riki..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-terracotta-400 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm text-espresso-900 placeholder:text-espresso-500/60 transition-all resize-none"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
+            <span>Kirim lewat Email</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Hak Cipta -->
+      <p class="text-xs font-medium text-espresso-500">&copy; 2026 riki punya cerita</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL TULIS CERITA BARU ==================== -->
+  <div
+    id="writeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-900/50 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="writeModalTitle"
+  >
+    <div class="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-cream-50 border border-cream-200 shadow-2xl p-6 sm:p-8">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-cream-200">
+        <div>
+          <h3 id="writeModalTitle" class="font-serif text-xl sm:text-2xl font-bold text-espresso-900">Tulis Cerita Baru</h3>
+          <p class="text-xs text-espresso-500 mt-0.5">Abadikan momen hari ini dalam kata dan foto.</p>
+        </div>
+        <button
+          id="closeWriteModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-600 flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Tutup"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="storyForm" class="mt-5 space-y-4">
+        <div>
+          <label for="storyTitleInput" class="block text-xs font-semibold text-espresso-700 mb-1.5">Judul Cerita *</label>
+          <input
+            id="storyTitleInput"
+            type="text"
+            required
+            placeholder="Misal: Hujan Sore dan Teh Hangat"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 focus:border-terracotta-400 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm text-espresso-900 placeholder:text-espresso-500/60 transition-all"
+          />
+        </div>
+
+        <div>
+          <label for="storyCategoryInput" class="block text-xs font-semibold text-espresso-700 mb-1.5">Kategori</label>
+          <select
+            id="storyCategoryInput"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 focus:border-terracotta-400 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm text-espresso-900 transition-all"
+          >
+            <option value="Keseharian">Keseharian</option>
+            <option value="Perjalanan">Perjalanan</option>
+            <option value="Pikiran">Pikiran</option>
+            <option value="Momen Kecil">Momen Kecil</option>
+          </select>
+        </div>
+
+        <!-- Upload Foto Cerita -->
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 mb-1.5">Foto Cerita (Opsional, maks 2 MB)</label>
+          <div id="photoUploadArea" class="relative">
+            <label
+              for="storyPhotoInput"
+              class="flex flex-col items-center justify-center gap-1.5 w-full py-5 px-4 rounded-2xl bg-white border-2 border-dashed border-cream-300 hover:border-terracotta-400 hover:bg-terracotta-50/40 text-center transition-colors cursor-pointer"
+            >
+              <svg class="w-6 h-6 text-terracotta-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+              <span class="text-xs font-medium text-espresso-700">Klik untuk memilih foto dari perangkat</span>
+              <span class="text-[11px] text-espresso-500">JPG, PNG, atau WEBP (maksimal 2 MB)</span>
+            </label>
+            <input id="storyPhotoInput" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <!-- Pratinjau Foto -->
+          <div id="photoPreviewWrapper" class="hidden mt-3 relative rounded-2xl overflow-hidden border border-cream-200 bg-white">
+            <img id="photoPreviewImg" src="" alt="Pratinjau foto cerita" class="w-full max-h-56 object-cover" />
+            <button
+              id="removePhotoBtn"
+              type="button"
+              class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-espresso-900/80 hover:bg-espresso-900 text-white text-xs font-medium shadow-md transition-colors cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              <span>Hapus Foto</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="storyContentInput" class="block text-xs font-semibold text-espresso-700 mb-1.5">Isi Cerita *</label>
+          <textarea
+            id="storyContentInput"
+            rows="6"
+            required
+            placeholder="Mulai bercerita di sini..."
+            class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 focus:border-terracotta-400 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm text-espresso-900 placeholder:text-espresso-500/60 leading-relaxed transition-all resize-y"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button
+            id="cancelWriteBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-700 text-sm font-medium transition-colors cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="px-6 py-2.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+          >
+            Simpan Cerita
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL MODE BACA LENGKAP ==================== -->
+  <div
+    id="readerModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-900/55 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="readerTitle"
+  >
+    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-cream-50 border border-cream-200 shadow-2xl">
+      <!-- Header Sticky Modal Baca -->
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 bg-cream-50/95 backdrop-blur-sm border-b border-cream-200">
+        <span id="readerCategory" class="inline-flex items-center px-3 py-1 rounded-full bg-terracotta-50 text-terracotta-600 text-xs font-semibold">
+          Kategori
+        </span>
+        <button
+          id="closeReaderModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-600 flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Tutup mode baca"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Foto Cerita (opsional) -->
+      <div id="readerPhotoWrapper" class="hidden w-full bg-cream-200">
+        <img id="readerPhotoImg" src="" alt="Foto cerita" class="w-full max-h-96 object-cover" />
+      </div>
+
+      <!-- Isi Cerita Lengkap -->
+      <article class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-espresso-500 mb-3">
+          <span id="readerDate">Tanggal</span>
+          <span>&bull;</span>
+          <span id="readerReadTime">1 menit baca</span>
+        </div>
+        <h2 id="readerTitle" class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900 leading-snug mb-6">
+          Judul Cerita
+        </h2>
+        <div id="readerContent" class="font-serif text-base sm:text-[17px] text-espresso-700 leading-[1.85] whitespace-pre-line"></div>
+
+        <!-- Bar Aksi: Suka & Hapus Dua Kali Klik -->
+        <div class="mt-8 pt-6 border-t border-cream-200 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="readerLikeBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+            <span id="readerLikeText">Suka</span>
+            <span id="readerLikeCount" class="font-semibold">0</span>
+          </button>
+
+          <button
+            id="readerDeleteBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs sm:text-sm font-medium transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+            </svg>
+            <span id="readerDeleteText">Hapus Cerita</span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="px-5 py-2.5 rounded-full bg-espresso-900 text-cream-50 text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-terracotta-400"></span>
+      <span id="toastMessage">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Konfigurasi konstanta
+    const STORAGE_KEY_STORIES = 'riki_punya_cerita_stories_v1';
+    const STORAGE_KEY_LIKES = 'riki_punya_cerita_likes_v1';
+    const STORAGE_KEY_AVATAR = 'riki_punya_cerita_avatar_v1';
+    const MAX_IMAGE_BYTES = 2 * 1024 * 1024; // 2 MB
+    const OWNER_EMAIL = 'shaaa7775@gmail.co';
+    const CATEGORIES = ['Semua', 'Keseharian', 'Perjalanan', 'Pikiran', 'Momen Kecil'];
+
+    // Arsip cerita bawaan sengaja kosong agar diisi sendiri oleh pengguna
+    const DEFAULT_STORIES = [];
+
+    // Fallback ilustrasi SVG inline (tanpa risiko infinite loop)
+    const FALLBACK_AVATAR_SVG =
+      'data:image/svg+xml;charset=UTF-8,' +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FAF1EC"/>
+              <stop offset="100%" stop-color="#F1E9D9"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#bg)"/>
+          <circle cx="100" cy="185" r="62" fill="#B8623D"/>
+          <circle cx="100" cy="92" r="40" fill="#F2C9A5"/>
+          <path d="M60 88 C60 48, 140 48, 140 88 C130 68, 70 68, 60 88 Z" fill="#2E2620"/>
+          <circle cx="86" cy="94" r="4.5" fill="#1D1814"/>
+          <circle cx="114" cy="94" r="4.5" fill="#1D1814"/>
+          <path d="M88 110 Q100 120 112 110" fill="none" stroke="#9A4D2E" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      `);
+
+    // State aplikasi
+    let stories = [];
+    let likedIds = new Set();
+    let activeCategory = 'Semua';
+    let currentReaderStoryId = null;
+    let pendingPhotoDataUrl = null;
+    let deleteConfirmTimer = null;
+    let isDeleteConfirming = false;
+    let toastTimer = null;
+
+    // Elemen DOM
+    const filterBar = document.getElementById('filterBar');
+    const storyGrid = document.getElementById('storyGrid');
+    const emptyState = document.getElementById('emptyState');
+    const emptyStateTitle = document.getElementById('emptyStateTitle');
+    const emptyStateDesc = document.getElementById('emptyStateDesc');
+
+    // Modal Tulis
+    const writeModal = document.getElementById('writeModal');
+    const storyForm = document.getElementById('storyForm');
+    const storyTitleInput = document.getElementById('storyTitleInput');
+    const storyCategoryInput = document.getElementById('storyCategoryInput');
+    const storyContentInput = document.getElementById('storyContentInput');
+    const storyPhotoInput = document.getElementById('storyPhotoInput');
+    const photoPreviewWrapper = document.getElementById('photoPreviewWrapper');
+    const photoPreviewImg = document.getElementById('photoPreviewImg');
+    const removePhotoBtn = document.getElementById('removePhotoBtn');
+
+    // Modal Baca
+    const readerModal = document.getElementById('readerModal');
+    const readerCategory = document.getElementById('readerCategory');
+    const readerPhotoWrapper = document.getElementById('readerPhotoWrapper');
+    const readerPhotoImg = document.getElementById('readerPhotoImg');
+    const readerDate = document.getElementById('readerDate');
+    const readerReadTime = document.getElementById('readerReadTime');
+    const readerTitle = document.getElementById('readerTitle');
+    const readerContent = document.getElementById('readerContent');
+    const readerLikeBtn = document.getElementById('readerLikeBtn');
+    const readerLikeText = document.getElementById('readerLikeText');
+    const readerLikeCount = document.getElementById('readerLikeCount');
+    const readerDeleteBtn = document.getElementById('readerDeleteBtn');
+    const readerDeleteText = document.getElementById('readerDeleteText');
+
+    // Toast
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // Utilitas Toast
+    function showToast(message) {
+      toastMessage.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    // Utilitas Format Tanggal & Estimasi Baca
+    function formatDateIndo(isoString) {
+      try {
+        return new Date(isoString).toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        });
+      } catch {
+        return isoString;
+      }
+    }
+
+    function estimateReadTime(text) {
+      const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
+      const mins = Math.max(1, Math.ceil(words / 180));
+      return `${mins} menit baca`;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Load & Save localStorage
+    function loadData() {
+      try {
+        const rawStories = localStorage.getItem(STORAGE_KEY_STORIES);
+        stories = rawStories ? JSON.parse(rawStories) : [...DEFAULT_STORIES];
+        if (!Array.isArray(stories)) stories = [...DEFAULT_STORIES];
+      } catch {
+        stories = [...DEFAULT_STORIES];
+      }
+
+      try {
+        const rawLikes = localStorage.getItem(STORAGE_KEY_LIKES);
+        const parsedLikes = rawLikes ? JSON.parse(rawLikes) : [];
+        likedIds = new Set(Array.isArray(parsedLikes) ? parsedLikes : []);
+      } catch {
+        likedIds = new Set();
+      }
+    }
+
+    function saveStories() {
+      try {
+        localStorage.setItem(STORAGE_KEY_STORIES, JSON.stringify(stories));
+        return true;
+      } catch (err) {
+        showToast('Gagal menyimpan cerita (kuota penyimpanan penuh).');
+        return false;
+      }
+    }
+
+    function saveLikes() {
+      try {
+        localStorage.setItem(STORAGE_KEY_LIKES, JSON.stringify(Array.from(likedIds)));
+      } catch (err) {
+        console.warn('Gagal menyimpan status suka:', err);
+      }
+    }
+
+    // Render Filter Kategori
+    function renderFilters() {
+      filterBar.innerHTML = '';
+      CATEGORIES.forEach((category) => {
+        const isActive = category === activeCategory;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = category;
+        btn.className = isActive
+          ? 'px-3.5 py-1.5 rounded-full bg-espresso-900 text-cream-50 text-xs font-semibold shadow-sm transition-all cursor-pointer'
+          : 'px-3.5 py-1.5 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-600 text-xs font-medium border border-cream-200 transition-all cursor-pointer';
+        btn.addEventListener('click', () => {
+          activeCategory = category;
+          renderFilters();
+          renderStories();
+        });
+        filterBar.appendChild(btn);
+      });
+    }
+
+    // Render Daftar Kartu Cerita
+    function renderStories() {
+      const filtered =
+        activeCategory === 'Semua'
+          ? stories
+          : stories.filter((s) => s.category === activeCategory);
+
+      storyGrid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        storyGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        if (stories.length === 0) {
+          emptyStateTitle.textContent = 'Belum ada cerita di sini';
+          emptyStateDesc.textContent =
+            'Halaman ini masih kosong dan menunggu tulisan pertamamu. Ceritakan apa saja yang terasa berkesan hari ini—singkat maupun panjang.';
+        } else {
+          emptyStateTitle.textContent = `Belum ada cerita di kategori "${activeCategory}"`;
+          emptyStateDesc.textContent =
+            'Coba pilih kategori lain atau mulai tulis cerita baru untuk kategori ini.';
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      storyGrid.classList.remove('hidden');
+
+      filtered.forEach((story) => {
+        const isLiked = likedIds.has(story.id);
+        const card = document.createElement('article');
+        card.className =
+          'group rounded-2xl bg-white border border-cream-200 hover:border-terracotta-200 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col cursor-pointer';
+
+        const photoHtml = story.photo
+          ? `<div class="h-44 w-full overflow-hidden bg-cream-200">
+               <img src="${story.photo}" alt="${escapeHtml(story.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+             </div>`
+          : '';
+
+        const excerpt =
+          story.content.length > 130 ? `${story.content.slice(0, 130).trim()}...` : story.content;
+
+        card.innerHTML = `
+          ${photoHtml}
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-terracotta-50 text-terracotta-600 text-[11px] font-semibold">
+                ${escapeHtml(story.category)}
+              </span>
+              <span class="text-[11px] text-espresso-500">${estimateReadTime(story.content)}</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-espresso-900 group-hover:text-terracotta-600 transition-colors leading-snug mb-2">
+              ${escapeHtml(story.title)}
+            </h3>
+            <p class="text-xs sm:text-sm text-espresso-600 leading-relaxed flex-1 mb-4">
+              ${escapeHtml(excerpt)}
+            </p>
+            <div class="pt-3 border-t border-cream-100 flex items-center justify-between text-xs text-espresso-500">
+              <span>${formatDateIndo(story.createdAt)}</span>
+              <span class="inline-flex items-center gap-1 font-medium ${isLiked ? 'text-terracotta-600' : 'text-espresso-500'}">
+                <svg class="w-3.5 h-3.5" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+                ${story.likes || 0}
+              </span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openReaderModal(story.id));
+        storyGrid.appendChild(card);
+      });
+    }
+
+    // Modal Tulis Cerita
+    function openWriteModal() {
+      writeModal.classList.remove('hidden');
+      writeModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      storyTitleInput.focus();
+    }
+
+    function closeWriteModal() {
+      writeModal.classList.add('hidden');
+      writeModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function clearPendingPhoto() {
+      pendingPhotoDataUrl = null;
+      photoPreviewImg.src = '';
+      photoPreviewWrapper.classList.add('hidden');
+      storyPhotoInput.value = '';
+    }
+
+    document.getElementById('openWriteModalBtn').addEventListener('click', openWriteModal);
+    document.getElementById('heroWriteBtn').addEventListener('click', openWriteModal);
+    document.getElementById('emptyWriteBtn').addEventListener('click', openWriteModal);
+    document.getElementById('closeWriteModalBtn').addEventListener('click', closeWriteModal);
+    document.getElementById('cancelWriteBtn').addEventListener('click', closeWriteModal);
+    writeModal.addEventListener('click', (e) => {
+      if (e.target === writeModal) closeWriteModal();
+    });
+
+    storyPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('File harus berupa gambar (JPG, PNG, atau WEBP).');
+        storyPhotoInput.value = '';
+        return;
+      }
+
+      if (file.size > MAX_IMAGE_BYTES) {
+        showToast('Ukuran foto terlalu besar (maksimal 2 MB).');
+        storyPhotoInput.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        pendingPhotoDataUrl = evt.target.result;
+        photoPreviewImg.src = pendingPhotoDataUrl;
+        photoPreviewWrapper.classList.remove('hidden');
+        storyPhotoInput.value = '';
+      };
+      reader.onerror = () => {
+        showToast('Gagal membaca file gambar. Silakan coba lagi.');
+        storyPhotoInput.value = '';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    removePhotoBtn.addEventListener('click', () => {
+      clearPendingPhoto();
+      showToast('Foto pratinjau dihapus.');
+    });
+
+    storyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = storyTitleInput.value.trim();
+      const category = storyCategoryInput.value;
+      const content = storyContentInput.value.trim();
+
+      if (!title || !content) {
+        showToast('Judul dan isi cerita tidak boleh kosong.');
+        return;
+      }
+
+      const newStory = {
+        id: `story_${Date.now()}`,
+        title,
+        category,
+        content,
+        photo: pendingPhotoDataUrl || null,
+        createdAt: new Date().toISOString(),
+        likes: 0,
+      };
+
+      stories.unshift(newStory);
+      const saved = saveStories();
+      if (!saved) {
+        stories.shift();
+        return;
+      }
+
+      storyForm.reset();
+      clearPendingPhoto();
+      closeWriteModal();
+      activeCategory = 'Semua';
+      renderFilters();
+      renderStories();
+      showToast('Cerita baru berhasil disimpan!');
+    });
+
+    // Modal Mode Baca Lengkap
+    function resetDeleteConfirm() {
+      isDeleteConfirming = false;
+      clearTimeout(deleteConfirmTimer);
+      readerDeleteText.textContent = 'Hapus Cerita';
+      readerDeleteBtn.className =
+        'inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs sm:text-sm font-medium transition-all cursor-pointer';
+    }
+
+    function updateReaderLikeButton(story) {
+      const isLiked = likedIds.has(story.id);
+      const svg = readerLikeBtn.querySelector('svg');
+      svg.setAttribute('fill', isLiked ? 'currentColor' : 'none');
+      readerLikeText.textContent = isLiked ? 'Disukai' : 'Suka';
+      readerLikeCount.textContent = story.likes || 0;
+      readerLikeBtn.className = isLiked
+        ? 'inline-flex items-center gap-2 px-4 py-2 rounded-full bg-terracotta-500 border border-terracotta-500 text-white text-sm font-medium transition-all cursor-pointer shadow-sm'
+        : 'inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-terracotta-50 border border-cream-300 text-espresso-700 hover:text-terracotta-600 text-sm font-medium transition-all cursor-pointer';
+    }
+
+    function openReaderModal(storyId) {
+      const story = stories.find((s) => s.id === storyId);
+      if (!story) return;
+
+      currentReaderStoryId = story.id;
+      resetDeleteConfirm();
+
+      readerCategory.textContent = story.category;
+      readerDate.textContent = formatDateIndo(story.createdAt);
+      readerReadTime.textContent = estimateReadTime(story.content);
+      readerTitle.textContent = story.title;
+      readerContent.textContent = story.content;
+
+      if (story.photo) {
+        readerPhotoImg.src = story.photo;
+        readerPhotoWrapper.classList.remove('hidden');
+      } else {
+        readerPhotoImg.src = '';
+        readerPhotoWrapper.classList.add('hidden');
+      }
+
+      updateReaderLikeButton(story);
+      readerModal.classList.remove('hidden');
+      readerModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeReaderModal() {
+      currentReaderStoryId = null;
+      resetDeleteConfirm();
+      readerModal.classList.add('hidden');
+      readerModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('closeReaderModalBtn').addEventListener('click', closeReaderModal);
+    readerModal.addEventListener('click', (e) => {
+      if (e.target === readerModal) closeReaderModal();
+    });
+
+    readerLikeBtn.addEventListener('click', () => {
+      const story = stories.find((s) => s.id === currentReaderStoryId);
+      if (!story) return;
+
+      if (likedIds.has(story.id)) {
+        likedIds.delete(story.id);
+        story.likes = Math.max(0, (story.likes || 0) - 1);
+      } else {
+        likedIds.add(story.id);
+        story.likes = (story.likes || 0) + 1;
+        showToast('Terima kasih sudah menyukai cerita ini!');
+      }
+
+      saveLikes();
+      saveStories();
+      updateReaderLikeButton(story);
+      renderStories();
+    });
+
+    // Hapus cerita dengan konfirmasi dua kali klik (tanpa alert/confirm)
+    readerDeleteBtn.addEventListener('click', () => {
+      if (!currentReaderStoryId) return;
+
+      if (!isDeleteConfirming) {
+        isDeleteConfirming = true;
+        readerDeleteText.textContent = 'Yakin? Klik lagi untuk hapus';
+        readerDeleteBtn.className =
+          'inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 border border-red-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer';
+        deleteConfirmTimer = setTimeout(resetDeleteConfirm, 4000);
+        return;
+      }
+
+      stories = stories.filter((s) => s.id !== currentReaderStoryId);
+      likedIds.delete(currentReaderStoryId);
+      saveStories();
+      saveLikes();
+      closeReaderModal();
+      renderStories();
+      showToast('Cerita berhasil dihapus.');
+    });
+
+    // Tutup modal dengan tombol Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!writeModal.classList.contains('hidden')) closeWriteModal();
+        if (!readerModal.classList.contains('hidden')) closeReaderModal();
+      }
+    });
+
+    // Foto Profil & Fallback Aman (tanpa infinite loop)
+    const profileAvatarImg = document.getElementById('profileAvatarImg');
+    const profileAvatarInput = document.getElementById('profileAvatarInput');
+
+    if (profileAvatarImg) {
+      profileAvatarImg.addEventListener('error', () => {
+        if (!profileAvatarImg.dataset.fallbackApplied) {
+          profileAvatarImg.dataset.fallbackApplied = 'true';
+          profileAvatarImg.src = FALLBACK_AVATAR_SVG;
+        }
+      });
+
+      try {
+        const savedAvatar = localStorage.getItem(STORAGE_KEY_AVATAR);
+        if (savedAvatar) {
+          profileAvatarImg.dataset.fallbackApplied = '';
+          profileAvatarImg.src = savedAvatar;
+        }
+      } catch (err) {
+        console.warn('Gagal memuat foto profil dari localStorage', err);
+      }
+    }
+
+    if (profileAvatarInput && profileAvatarImg) {
+      profileAvatarInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+          showToast('File harus berupa gambar (JPG, PNG, WEBP, dll).');
+          profileAvatarInput.value = '';
+          return;
+        }
+
+        if (file.size > MAX_IMAGE_BYTES) {
+          showToast('Ukuran foto profil terlalu besar (maksimal 2 MB).');
+          profileAvatarInput.value = '';
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          const dataUrl = evt.target.result;
+          profileAvatarImg.dataset.fallbackApplied = '';
+          profileAvatarImg.src = dataUrl;
+          try {
+            localStorage.setItem(STORAGE_KEY_AVATAR, dataUrl);
+            showToast('Foto profil berhasil diperbarui!');
+          } catch (err) {
+            showToast('Foto tampil, namun gagal disimpan (kuota penyimpanan penuh).');
+          }
+          profileAvatarInput.value = '';
+        };
+        reader.onerror = () => {
+          showToast('Gagal membaca file gambar. Silakan coba lagi.');
+          profileAvatarInput.value = '';
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Salin Email (kompatibel di dalam iframe)
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.value = OWNER_EMAIL;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Email ${OWNER_EMAIL} berhasil disalin!`);
+      } catch {
+        showToast(`Salin manual: ${OWNER_EMAIL}`);
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // Formulir Kirim Pesan lewat mailto
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const subjectInput = document.getElementById('senderSubject').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+
+      if (!name || !message) {
+        showToast('Nama dan pesan wajib diisi.');
+        return;
+      }
+
+      const subject = subjectInput || `Pesan dari ${name} (riki punya cerita)`;
+      const body = `Halo Riki,\n\n${message}\n\nSalam,\n${name}`;
+      const mailtoUrl = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      showToast('Membuka aplikasi email...');
+      window.location.href = mailtoUrl;
+    });
+
+    // Inisialisasi
+    loadData();
+    renderFilters();
+    renderStories();
+  </script>
+</body>
+</html>
