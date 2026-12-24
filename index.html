@@ -1046,6 +1046,217 @@
     loadData();
     renderFilters();
     renderStories();
+
+    const welcomeStyle = document.createElement('style');
+    welcomeStyle.textContent = `
+      .welcome-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: grid;
+        place-items: center;
+        padding: 1.25rem;
+        background: rgba(29, 24, 20, 0.68);
+        backdrop-filter: blur(6px);
+        animation: welcome-fade-in 350ms ease both;
+      }
+      .welcome-overlay[hidden] { display: none; }
+      .welcome-dialog {
+        position: relative;
+        width: min(100%, 26rem);
+        padding: 2rem 1.5rem;
+        overflow: hidden;
+        border: 1px solid #eadfd1;
+        border-radius: 1.75rem;
+        background: #fffaf2;
+        color: #2e2620;
+        text-align: center;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+        animation: welcome-pop-in 450ms cubic-bezier(.2, .8, .2, 1) both;
+      }
+      .welcome-close {
+        position: absolute;
+        top: .75rem;
+        right: .75rem;
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 0;
+        border-radius: 999px;
+        background: #f4ebdf;
+        color: #6d5a4b;
+        font-size: 1.25rem;
+        cursor: pointer;
+      }
+      .welcome-kicker {
+        margin: 0 0 .35rem;
+        color: #a55235;
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      .welcome-title {
+        margin: 0;
+        font-family: Georgia, serif;
+        font-size: clamp(1.65rem, 7vw, 2rem);
+      }
+      .welcome-intro {
+        margin: .5rem 0 1.4rem;
+        color: #78695c;
+        font-size: .9rem;
+      }
+      .welcome-envelope-button {
+        display: grid;
+        justify-items: center;
+        gap: .8rem;
+        width: 100%;
+        padding: .25rem;
+        border: 0;
+        background: transparent;
+        color: #a55235;
+        font: inherit;
+        font-size: .85rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .welcome-envelope {
+        position: relative;
+        display: block;
+        width: 10.5rem;
+        height: 7rem;
+        border-radius: .8rem;
+        background: #d98761;
+        box-shadow: 0 12px 24px rgba(133, 73, 48, .2);
+        perspective: 600px;
+      }
+      .welcome-envelope::before,
+      .welcome-envelope::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        border-radius: inherit;
+      }
+      .welcome-envelope::before {
+        z-index: 2;
+        background: linear-gradient(145deg, transparent 49%, #c87551 50%) left / 51% 100% no-repeat,
+          linear-gradient(215deg, transparent 49%, #bc6849 50%) right / 51% 100% no-repeat;
+      }
+      .welcome-envelope::after {
+        z-index: 3;
+        clip-path: polygon(0 0, 100% 0, 50% 58%);
+        background: #e69a73;
+        transform-origin: top;
+        transition: transform 500ms ease;
+      }
+      .welcome-envelope__letter {
+        position: absolute;
+        z-index: 1;
+        inset: .55rem .8rem;
+        display: grid;
+        place-content: center;
+        gap: .2rem;
+        border-radius: .45rem;
+        background: #fffdf8;
+        color: #a55235;
+        font-family: Georgia, serif;
+        transition: transform 500ms ease;
+      }
+      .welcome-envelope__letter span { font-size: 1.1rem; }
+      .welcome-envelope__letter small { color: #8b7867; font: .65rem Arial, sans-serif; }
+      .welcome-envelope-button[aria-expanded="true"] .welcome-envelope::after {
+        transform: rotateX(180deg);
+      }
+      .welcome-envelope-button[aria-expanded="true"] .welcome-envelope__letter {
+        transform: translateY(-2.2rem);
+      }
+      .welcome-message[hidden] { display: none; }
+      .welcome-message {
+        margin-top: 1.5rem;
+        animation: welcome-pop-in 350ms ease both;
+      }
+      .welcome-message h2 {
+        margin: 0 0 .5rem;
+        color: #a55235;
+        font-family: Georgia, serif;
+        font-size: 1.5rem;
+      }
+      .welcome-message p {
+        margin: 0 auto 1.2rem;
+        max-width: 21rem;
+        color: #6d5a4b;
+        font-size: .9rem;
+        line-height: 1.65;
+      }
+      .welcome-start {
+        padding: .7rem 1.2rem;
+        border: 0;
+        border-radius: 999px;
+        background: #b8623d;
+        color: white;
+        font: inherit;
+        font-size: .85rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .welcome-start:hover { background: #9f4d30; }
+      .welcome-close:focus-visible,
+      .welcome-envelope-button:focus-visible,
+      .welcome-start:focus-visible {
+        outline: 3px solid #d98761;
+        outline-offset: 3px;
+      }
+      @keyframes welcome-fade-in { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes welcome-pop-in {
+        from { opacity: 0; transform: translateY(12px) scale(.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .welcome-overlay, .welcome-dialog, .welcome-message { animation: none; }
+        .welcome-envelope::after, .welcome-envelope__letter { transition: none; }
+      }
+    `;
+    document.head.appendChild(welcomeStyle);
+
+    const welcomeOverlay = document.createElement('div');
+    welcomeOverlay.className = 'welcome-overlay';
+    welcomeOverlay.id = 'welcomeOverlay';
+    welcomeOverlay.innerHTML = `
+      <section class="welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+        <button class="welcome-close" type="button" aria-label="Tutup sambutan">&times;</button>
+        <p class="welcome-kicker">riki punya cerita</p>
+        <h1 class="welcome-title" id="welcomeTitle">Ada pesan kecil buat kamu</h1>
+        <p class="welcome-intro">Buka amplopnya, yuk!</p>
+        <button class="welcome-envelope-button" type="button" aria-expanded="false" aria-controls="welcomeMessage">
+          <span class="welcome-envelope" aria-hidden="true">
+            <span class="welcome-envelope__letter"><span>Halo!</span><small>untuk kamu</small></span>
+          </span>
+          <span>Buka amplop</span>
+        </button>
+        <div class="welcome-message" id="welcomeMessage" hidden>
+          <h2>Selamat datang!</h2>
+          <p>Hai, senang banget kamu mampir. Santai saja, nikmati cerita-cerita kecil di sini. Semoga ada yang bikin harimu terasa lebih hangat. ☕</p>
+          <button class="welcome-start" type="button">Mulai membaca</button>
+        </div>
+      </section>
+    `;
+    document.body.appendChild(welcomeOverlay);
+
+    const welcomeCloseButton = welcomeOverlay.querySelector('.welcome-close');
+    const welcomeEnvelopeButton = welcomeOverlay.querySelector('.welcome-envelope-button');
+    const welcomeMessage = welcomeOverlay.querySelector('.welcome-message');
+    const welcomeStartButton = welcomeOverlay.querySelector('.welcome-start');
+    const closeWelcome = () => { welcomeOverlay.hidden = true; };
+
+    welcomeCloseButton.addEventListener('click', closeWelcome);
+    welcomeStartButton.addEventListener('click', closeWelcome);
+    welcomeEnvelopeButton.addEventListener('click', () => {
+      welcomeEnvelopeButton.setAttribute('aria-expanded', 'true');
+      welcomeMessage.hidden = false;
+      welcomeStartButton.focus();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !welcomeOverlay.hidden) closeWelcome();
+    });
   </script>
 </body>
 </html>
