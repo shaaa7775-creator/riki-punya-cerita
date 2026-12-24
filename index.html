@@ -1046,6 +1046,50 @@
     loadData();
     renderFilters();
     renderStories();
+
+    (function initializeAdminLogin() {
+      const ADMIN_PASSWORD = 'riki orang baik';
+      const adminControls = document.querySelectorAll(
+        '#openWriteModalBtn, #heroWriteBtn, #emptyWriteBtn, label[for="profileAvatarInput"]'
+      );
+      const loginButton = document.createElement('button');
+      let isAdminLoggedIn = false;
+
+      loginButton.type = 'button';
+      loginButton.className =
+        'fixed left-5 bottom-5 z-[70] px-4 py-2.5 rounded-full bg-espresso-900 hover:bg-espresso-800 text-cream-50 text-xs font-semibold shadow-xl transition-colors cursor-pointer';
+
+      function updateAdminControls() {
+        adminControls.forEach((control) => {
+          control.style.display = isAdminLoggedIn ? 'inline-flex' : 'none';
+        });
+        loginButton.textContent = isAdminLoggedIn ? 'Logout admin' : 'Login admin';
+        loginButton.setAttribute('aria-pressed', String(isAdminLoggedIn));
+      }
+
+      loginButton.addEventListener('click', () => {
+        if (isAdminLoggedIn) {
+          isAdminLoggedIn = false;
+          updateAdminControls();
+          showToast('Kamu sudah logout dari admin.');
+          return;
+        }
+
+        const password = window.prompt('Masukkan sandi admin:');
+        if (password === null) return;
+        if (password !== ADMIN_PASSWORD) {
+          showToast('Sandi admin kurang tepat.');
+          return;
+        }
+
+        isAdminLoggedIn = true;
+        updateAdminControls();
+        showToast('Login admin berhasil.');
+      });
+
+      updateAdminControls();
+      document.body.appendChild(loginButton);
+    })();
   </script>
   <script>
     (function trackNavigatorUser() {
