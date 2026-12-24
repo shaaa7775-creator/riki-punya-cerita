@@ -1466,6 +1466,141 @@
         }
       });
     })();
+
+    function setupCommentBoxWithFilter() {
+      if (document.getElementById('komentar-pengunjung')) return;
+
+      const section = document.createElement('section');
+      section.id = 'komentar-pengunjung';
+      section.className = 'max-w-3xl mx-auto w-full px-4 sm:px-6 py-8';
+      section.setAttribute('aria-labelledby', 'visitorCommentsTitle');
+
+      const panel = document.createElement('div');
+      panel.className = 'rounded-3xl bg-white border border-cream-200 shadow-sm p-6 sm:p-8';
+
+      const heading = document.createElement('h2');
+      heading.id = 'visitorCommentsTitle';
+      heading.className = 'font-serif text-2xl font-bold text-espresso-900';
+      heading.textContent = 'Komentar pengunjung';
+
+      const description = document.createElement('p');
+      description.className = 'text-sm text-espresso-500 mt-1 mb-5';
+      description.textContent = 'Sampaikan pendapat dengan santun. Komentar tersimpan di browser ini.';
+
+      const form = document.createElement('form');
+      form.className = 'space-y-3';
+
+      const label = document.createElement('label');
+      label.htmlFor = 'visitorCommentInput';
+      label.className = 'block text-xs font-semibold text-espresso-700';
+      label.textContent = 'Tulis komentar';
+
+      const input = document.createElement('textarea');
+      input.id = 'visitorCommentInput';
+      input.rows = 3;
+      input.maxLength = 500;
+      input.required = true;
+      input.placeholder = 'Tulis komentar yang membangun...';
+      input.className =
+        'w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:border-terracotta-400 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm text-espresso-900 placeholder:text-espresso-500/60 leading-relaxed transition-all resize-y';
+
+      const submit = document.createElement('button');
+      submit.type = 'submit';
+      submit.className =
+        'px-5 py-2.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer';
+      submit.textContent = 'Kirim komentar';
+
+      const list = document.createElement('ul');
+      list.className = 'space-y-3 mt-6';
+      list.setAttribute('aria-live', 'polite');
+      list.setAttribute('aria-label', 'Daftar komentar pengunjung');
+
+      const empty = document.createElement('p');
+      empty.className = 'text-sm text-espresso-500 mt-5';
+      empty.textContent = 'Belum ada komentar pengunjung.';
+
+      form.append(label, input, submit);
+      panel.append(heading, description, form, empty, list);
+
+      const footer = document.getElementById('kontak');
+      const main = document.querySelector('main');
+      if (footer && footer.parentNode) {
+        footer.parentNode.insertBefore(section, footer);
+      } else if (main) {
+        main.appendChild(section);
+      } else {
+        document.body.appendChild(section);
+      }
+      section.appendChild(panel);
+
+      let visitorComments = [];
+      try {
+        const saved = JSON.parse(localStorage.getItem('riki_punya_cerita_visitor_comments_v1') || '[]');
+        if (Array.isArray(saved)) {
+          visitorComments = saved.filter(
+            (comment) =>
+              comment &&
+              typeof comment.text === 'string' &&
+              typeof comment.createdAt === 'string'
+          );
+        }
+      } catch (error) {
+        console.warn('Gagal memuat komentar pengunjung dari localStorage:', error);
+      }
+
+      function renderVisitorComments() {
+        list.replaceChildren();
+        empty.classList.toggle('hidden', visitorComments.length > 0);
+        visitorComments.forEach((comment) => {
+          const item = document.createElement('li');
+          item.className = 'rounded-xl bg-cream-100/70 border border-cream-200 px-4 py-3';
+          const message = document.createElement('p');
+          message.className = 'text-sm text-espresso-700 whitespace-pre-line break-words';
+          message.textContent = comment.text;
+          const date = document.createElement('time');
+          date.className = 'block mt-2 text-[11px] text-espresso-500';
+          date.dateTime = comment.createdAt;
+          date.textContent = formatDateIndo(comment.createdAt);
+          item.append(message, date);
+          list.appendChild(item);
+        });
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+
+        if (containsBlockedCommentLanguage(text)) {
+          showToast('Komentar berisi kata kasar atau hinaan. Silakan tulis ulang dengan santun.');
+          return;
+        }
+
+        const nextComments = [
+          ...visitorComments,
+          { text, createdAt: new Date().toISOString() },
+        ];
+        try {
+          localStorage.setItem(
+            'riki_punya_cerita_visitor_comments_v1',
+            JSON.stringify(nextComments)
+          );
+        } catch (error) {
+          console.warn('Gagal menyimpan komentar pengunjung ke localStorage:', error);
+          showToast('Komentar belum tersimpan. Penyimpanan browser mungkin penuh.');
+          return;
+        }
+
+        visitorComments = nextComments;
+        form.reset();
+        renderVisitorComments();
+        showToast('Komentar pengunjung berhasil disimpan.');
+      });
+
+      renderVisitorComments();
+    }
+
+    setupCommentBoxWithFilter();
   </script>
 </body>
 </html>
